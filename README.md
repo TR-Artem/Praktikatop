@@ -48,8 +48,15 @@ printf '{"source":{"branch":"main","path":"/"}}' | gh api -X POST repos/TR-Artem
 
 - **Google Tag** в `<head>` всех трёх страниц с Measurement ID `G-VTNBLM8ZGM`.
 - **`index.html`**: перед `<section class="cards">` добавлены ссылка на GitHub (`target="_blank" rel="noopener noreferrer"`), ссылка на скачивание `assets/analytics-guide.pdf` (`download`), кнопка `#program-cta` и скрытый блок `#program-preview`.
-- **`contacts.html`**: форма заменена на `<form id="lead-form">` с полями `name` (`#visitor-name`, `required`) и `email` (`#visitor-email`, `required`), кнопкой отправки, `<p id="form-status" role="status"></p>` и учебным примечанием.
-- **`js/script.js`**: `'use strict';`, обработчик `#program-cta` отправляет `cta_click` с `{ button_name: 'program', page_section: 'hero' }` и открывает `#program-preview`; обработчик `#lead-form` вызывает `event.preventDefault()`, отправляет `generate_lead` с `{ lead_source: 'contact_form' }` и выводит статус в `#form-status`. Имя и email в GA4 не передаются.
+- **`contacts.html`** (пара 2): форма `<form id="lead-form">` отправляет POST в Apps Script Web App (`action="https://script.google.com/macros/s/…/exec"`, `target="submission-frame"`), поля `name`, `email`, `direction`, скрытые `request_id` и UTM-поля, кнопки «Отправить заявку» и «Новая заявка», `<p id="form-status">`, скрытый iframe `submission-frame`.
+- **`js/script.js`** (пара 2): `'use strict';`, обработчик `#program-cta` отправляет `cta_click` с `{ button_name: 'program', page_section: 'hero' }`; блок `lead-form.js` читает UTM из URL (или `direct`/`none`/`not_set`), генерирует `request_id`, отправляет `generate_lead` с `{ lead_source: 'contact_form' }`, показывает статус с `request_id` и сбрасывает ID по кнопке «Новая заявка». Имя и email в GA4 не передаются.
+
+## Пара 2: Google Таблицы и очистка
+
+- **Реестр заявок:** [GA4 Analytics Lab — Leads](https://docs.google.com/spreadsheets/d/13mg-iFjGpZvMH86-jEHm08Hud6CFeOSYV0b-PGK10ZA/edit), лист `leads` (9 столбцов, закреплённая строка, формат даты/времени, выпадающий список статусов, условное форматирование неполных строк и дублей).
+- **Приёмник:** Apps Script-проект «Приём заявок GA4», `Code.gs` развёрнут как Web App (версия 2, доступ `ANYONE_ANONYMOUS`), URL `/exec` зашит в `contacts.html`.
+- **Очистка:** [leads_cleaning](https://docs.google.com/spreadsheets/d/1RnMfCteYtEEFPceBWhIioRxHM-DJKvE48DH9Knwwtlo/edit) — листы `source` (v2, 8 заявок), `leads_clean` (8 формул `ARRAYFORMULA`), `check` (`структура source: OK`).
+- **Результат:** `work/day-02/pair-02/leads_clean.csv` (9 заголовков, 8 строк), отчёт `work/day-02/pair-02/report-02.md`, скриншоты в `work/day-02/pair-02/screens/`.
 
 ## Проверка в GA4
 
