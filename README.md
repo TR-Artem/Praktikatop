@@ -65,6 +65,14 @@ printf '{"source":{"branch":"main","path":"/"}}' | gh api -X POST repos/TR-Artem
 - Материалы для Instagram/ManyChat: `work/day-02/pair-03/backend-guide.png`, `work/day-02/pair-03/messages.md`.
 - Отчёт: `work/day-02/pair-03/report-03.md`; скриншоты: `work/day-02/pair-03/screens/`. Часть Instagram/ManyChat требует выполнения в учебных аккаунтах.
 
+## Пара 4: сверка показателей
+
+- Исходные данные: `work/day-02/pair-04/example.csv` (учебный CSV, период 2026-12-01..2026-12-07).
+- Условия: `work/day-02/pair-04/analysis-template.md`.
+- Сверка: `work/day-02/pair-04/reconciliation.csv` (instagram / backend_guide: 120 сеансов, 11 событий, 9 уникальных заявок, 6 обработанных, `match_status = match`).
+- Сводная таблица с фильтром `source = instagram` выполнена в Google Таблицах (замена DataLens): [Сводка заявок — пара 04](https://docs.google.com/spreadsheets/d/1M9okQTcB93L2Wztfo4y0-2f5U5y5jwnyMfwNoAPZfQU/edit).
+- Отчёт: `work/day-02/pair-04/report-04.md`; снимок: `work/day-02/pair-04/screens/pivot-filter-instagram.png`.
+
 ## Проверка в GA4
 
 1. В GA4: Администратор → Потоки данных → ваш веб-поток → шестерёнка «Улучшенная статистика» (Enhanced Measurement). Убедитесь, что включены прокрутки, взаимодействия с формами, исходящие клики и скачивание файлов.
