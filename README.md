@@ -58,6 +58,13 @@ printf '{"source":{"branch":"main","path":"/"}}' | gh api -X POST repos/TR-Artem
 - **Очистка:** [leads_cleaning](https://docs.google.com/spreadsheets/d/1RnMfCteYtEEFPceBWhIioRxHM-DJKvE48DH9Knwwtlo/edit) — листы `source` (v2, 8 заявок), `leads_clean` (8 формул `ARRAYFORMULA`), `check` (`структура source: OK`).
 - **Результат:** `work/day-02/pair-02/leads_clean.csv` (9 заголовков, 8 строк), отчёт `work/day-02/pair-02/report-02.md`, скриншоты в `work/day-02/pair-02/screens/`.
 
+## Пара 3: страница материала и метки
+
+- `guide.html` (Google Tag `G-VTNBLM8ZGM`, ссылка `#lead-link`, `guide.js` с `defer`) и `guide.js`: переносят четыре UTM-метки (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`) из адреса материала в ссылку на `contacts.html` и отправляют `cta_click` с `button_name: 'guide_to_form'`, `page_section: 'backend_guide'`.
+- Проверочная ссылка: `https://tr-artem.github.io/Praktikatop/guide.html?utm_source=instagram&utm_medium=social&utm_campaign=backend_guide&utm_content=reel01`.
+- Материалы для Instagram/ManyChat: `work/day-02/pair-03/backend-guide.png`, `work/day-02/pair-03/messages.md`.
+- Отчёт: `work/day-02/pair-03/report-03.md`; скриншоты: `work/day-02/pair-03/screens/`. Часть Instagram/ManyChat требует выполнения в учебных аккаунтах.
+
 ## Проверка в GA4
 
 1. В GA4: Администратор → Потоки данных → ваш веб-поток → шестерёнка «Улучшенная статистика» (Enhanced Measurement). Убедитесь, что включены прокрутки, взаимодействия с формами, исходящие клики и скачивание файлов.
