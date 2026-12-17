@@ -2,14 +2,14 @@
 
 **Тема:** журнал пяти действий и два события с параметрами (`cta_click`, `generate_lead`).
 
-**Статус документа:** шаблон. Фактические события, параметры, время проверки и скриншоты заполняются после публикации сайта на Vercel, создания веб-потока GA4 и замены `G-XXXXXXXXXX` на реальный Measurement ID.
+**Статус документа:** шаблон. Фактические события, параметры, время проверки и скриншоты заполняются после создания веб-потока GA4 и замены `G-XXXXXXXXXX` на реальный Measurement ID.
 
 ## Данные проверки
 
 | Поле | Значение |
 |---|---|
 | Репозиторий | <https://github.com/TR-Artem/Praktikatop> |
-| Production URL (Vercel) | `[указать после деплоя]` |
+| Production URL (GitHub Pages) | <https://tr-artem.github.io/Praktikatop/> |
 | Measurement ID веб-потока GA4 | `[указать G-… после создания потока]` |
 | Дата и время проверки | `[указать]` |
 | Браузер / устройство | `[указать]` |
@@ -55,7 +55,7 @@
 - [ ] `screens/cta_click-debugview.png` — DebugView с раскрытым событием `cta_click`, видны `button_name = program` и `page_section = hero`.
 - [ ] `screens/generate_lead-debugview.png` — DebugView с раскрытым событием `generate_lead`, виден `lead_source = contact_form`; имени и email из формы в параметрах нет.
 - [ ] `screens/realtime-events.png` — (по желанию) Realtime / DebugView с событиями проверки (`page_view`, `scroll`, `click`, `file_download`, `form_start`, `cta_click`, `generate_lead`).
-- [ ] `screens/vercel-deployment.png` — (по желанию) Vercel Deployments со статусами Ready и Production.
+- [ ] `screens/github-pages.png` — (по желанию) GitHub Actions / Settings → Pages с успешной публикацией сайта.
 
 ## Специальные параметры и ключевое событие (раздел 4)
 
@@ -73,7 +73,7 @@
 
 > Черновик ответа — конкретные значения в квадратных скобках заполняются после проверки.
 
-Сайт собран из шаблона `starter/site` (комплект `day-02-kit.zip`) и размещён в репозитории `TR-Artem/Praktikatop`: сайт лежит в корне, отчёт и скриншоты — в `work/day-02/pair-01`. В `<head>` файлов `index.html`, `about.html`, `contacts.html` установлен Google Tag с Measurement ID `[указать G-…]`; сайт опубликован на Vercel по адресу `[указать Production URL]`.
+Сайт собран из шаблона `starter/site` (комплект `day-02-kit.zip`) и размещён в репозитории `TR-Artem/Praktikatop`: сайт лежит в корне, отчёт и скриншоты — в `work/day-02/pair-01`. В `<head>` файлов `index.html`, `about.html`, `contacts.html` установлен Google Tag с Measurement ID `[указать G-…]`; сайт опубликован на GitHub Pages по адресу <https://tr-artem.github.io/Praktikatop/>.
 
 В `index.html` перед секцией `.cards` добавлены ссылка «Открыть GitHub» (внешний переход), ссылка «Скачать материал» на `assets/analytics-guide.pdf` и кнопка `#program-cta` со скрытым блоком `#program-preview`. В `contacts.html` форма заменена на `#lead-form` с обязательными полями `name` и `email`, блоком `#form-status` и учебным примечанием. В `js/script.js` добавлены обработчики: клик по `#program-cta` отправляет `cta_click` с параметрами `button_name: 'program'`, `page_section: 'hero'`; отправка `#lead-form` вызывает `event.preventDefault()`, отправляет `generate_lead` с `lead_source: 'contact_form'` и выводит сообщение в `#form-status`.
 
@@ -99,12 +99,12 @@
 - `assets/analytics-guide.pdf`: файл присутствует в репозитории и открывается как PDF.
 - `contacts.html`: Google Tag в `<head>`; одна форма `#lead-form` с полями `name` (`#visitor-name`, `required`) и `email` (`#visitor-email`, `required`), кнопкой `type="submit"`, блоком `#form-status` и учебным примечанием; старой формы `#contact-form` нет.
 - `js/script.js`: `'use strict';`; один обработчик `submit` для `#lead-form` с `event.preventDefault()`, вызовом `gtag('event', 'generate_lead', { lead_source: 'contact_form' })` и выводом статуса; один обработчик `click` для `#program-cta`, который открывает `#program-preview` и вызывает `gtag('event', 'cta_click', { button_name: 'program', page_section: 'hero' })`; имя и email в вызовы `gtag` не передаются.
-- `.vercelignore`: папка `work/` и `README.md` исключены из публичного деплоя, но остаются в GitHub.
+- `_config.yml`: папка `work/` и `README.md` исключены из публикации GitHub Pages, но остаются в GitHub.
 
 **Что осталось проверить (на момент составления шаблона):**
 
 - создать веб-поток GA4 и заменить placeholder `G-XXXXXXXXXX` на реальный Measurement ID во всех трёх HTML-файлах;
-- опубликовать сайт на Vercel и убедиться, что Production-деплой соответствует последнему коммиту;
+- убедиться, что публикация GitHub Pages (<https://tr-artem.github.io/Praktikatop/>) соответствует последнему коммиту;
 - включить и проверить Enhanced Measurement (прокрутки, формы, внешние ссылки, скачивание файлов);
 - выполнить пять действий на Production URL, заполнить фактическую часть журнала и сохранить скриншоты параметров `cta_click` и `generate_lead` в `screens/`;
 - зарегистрировать специальные параметры `button_name` и `page_section` (область Event) и отметить `generate_lead` как ключевое событие;

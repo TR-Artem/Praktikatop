@@ -1,6 +1,6 @@
 # Praktikatop — учебный сайт GA4 Lab (день 02, пара 01)
 
-Учебный сайт из `starter/site` (комплект `day-02-kit.zip`) с настроенными событиями GA4 для пары 01.
+Учебный сайт из `starter/site` (комплект `day-02-kit.zip`) с настроенными событиями GA4 для пары 01. Опубликован на GitHub Pages: <https://tr-artem.github.io/Praktikatop/>.
 
 ## Структура репозитория
 
@@ -13,31 +13,33 @@
 │   └── analytics-guide.pdf    # материал для скачивания
 ├── css/style.css
 ├── js/script.js               # обработчики cta_click и generate_lead
+├── _config.yml                # GitHub Pages (Jekyll): исключает work/ и README.md из публикации
 ├── work/day-02/pair-01/
 │   ├── report-01.md           # шаблон отчёта (заполняется после проверки в GA4)
 │   └── screens/               # скриншоты DebugView без личных данных
-├── .vercelignore              # work/ и README.md не попадают в публичный деплой
 └── README.md
 ```
 
-Сайт лежит в корне репозитория, поэтому Vercel публикует его без настройки Root Directory. Папка `work/` остаётся в GitHub, но исключена из деплоя файлом `.vercelignore`.
+Сайт лежит в корне репозитория и публикуется GitHub Pages из ветки `main` (Settings → Pages → Deploy from a branch: `main`, `/ (root)`). Папка `work/` и `README.md` остаются в GitHub, но исключены из публикации списком `exclude` в `_config.yml`.
 
 ## Важно: Measurement ID пока не установлен
 
 Веб-потока GA4 ещё нет, поэтому в `<head>` файлов `index.html`, `about.html`, `contacts.html` стоит явный placeholder `G-XXXXXXXXXX` (по два вхождения в каждом файле). Перед проверкой его нужно заменить на реальный Measurement ID вида `G-…`:
 
-1. Опубликуйте репозиторий на Vercel и получите Production URL.
-2. В GA4 создайте ресурс и веб-поток с этим Production URL (Администратор → Потоки данных → Создать поток → Веб).
-3. Скопируйте Measurement ID потока.
-4. Замените `G-XXXXXXXXXX` на свой ID в трёх HTML-файлах (оба вхождения в каждом).
-5. Закоммитьте и отправьте изменения — Vercel переопубликует сайт автоматически.
+1. Создайте веб-поток GA4 с Production URL <https://tr-artem.github.io/Praktikatop/>.
+2. Скопируйте Measurement ID потока.
+3. Замените `G-XXXXXXXXXX` на свой ID в трёх HTML-файлах (оба вхождения в каждом).
+4. Закоммитьте и отправьте изменения в `main` — GitHub Pages переопубликует сайт автоматически.
 
-## Публикация на Vercel
+## Публикация на GitHub Pages
 
-1. Откройте <https://vercel.com/new> и импортируйте репозиторий `TR-Artem/Praktikatop`.
-2. Framework Preset: `Other`. Root Directory: `./` (корень репозитория). Build Command и Output Directory оставьте пустыми.
-3. Нажмите **Deploy** и дождитесь статуса **Ready / Production**.
-4. Запишите Production URL — он понадобится для веб-потока GA4 и проверок.
+Публикация уже включена: Settings → Pages → Source: **Deploy from a branch**, Branch: **main**, folder: **/ (root)**. Каждый push в `main` запускает сборку в GitHub Actions (workflow «pages build and deployment»); через некоторое время изменения появляются на <https://tr-artem.github.io/Praktikatop/>.
+
+Если нужно включить Pages заново в другом репозитории:
+
+```sh
+printf '{"source":{"branch":"main","path":"/"}}' | gh api -X POST repos/TR-Artem/Praktikatop/pages --input -
+```
 
 ## Что уже настроено в коде
 
@@ -46,10 +48,10 @@
 - **`contacts.html`**: форма заменена на `<form id="lead-form">` с полями `name` (`#visitor-name`, `required`) и `email` (`#visitor-email`, `required`), кнопкой отправки, `<p id="form-status" role="status"></p>` и учебным примечанием.
 - **`js/script.js`**: `'use strict';`, обработчик `#program-cta` отправляет `cta_click` с `{ button_name: 'program', page_section: 'hero' }` и открывает `#program-preview`; обработчик `#lead-form` вызывает `event.preventDefault()`, отправляет `generate_lead` с `{ lead_source: 'contact_form' }` и выводит статус в `#form-status`. Имя и email в GA4 не передаются.
 
-## Проверка в GA4 (после публикации и замены Measurement ID)
+## Проверка в GA4 (после замены Measurement ID)
 
 1. В GA4: Администратор → Потоки данных → ваш веб-поток → шестерёнка «Улучшенная статистика» (Enhanced Measurement). Убедитесь, что включены прокрутки, взаимодействия с формами, исходящие клики и скачивание файлов.
-2. Подключите Production URL в Tag Assistant (<https://tagassistant.google.com/>) и откройте вкладку с параметром `gtm_debug`.
+2. Подключите Production URL <https://tr-artem.github.io/Praktikatop/> в Tag Assistant (<https://tagassistant.google.com/>) и откройте вкладку с параметром `gtm_debug`.
 3. В GA4 откройте Администратор → Просмотр данных → DebugView и выберите своё устройство.
 4. Выполните пять действий на опубликованном сайте и заполните журнал в `work/day-02/pair-01/report-01.md`:
    - клик по внешней ссылке «Открыть GitHub» → ожидается `click` (исходящий клик);
@@ -66,4 +68,4 @@
 python3 -m http.server 8000
 ```
 
-и откройте <http://localhost:8000/>. Для реальной проверки событий нужен опубликованный HTTPS-адрес из Vercel.
+и откройте <http://localhost:8000/>. Для реальной проверки событий нужен опубликованный HTTPS-адрес GitHub Pages.

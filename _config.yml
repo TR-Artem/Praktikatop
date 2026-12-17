@@ -1,0 +1,5 @@
+title: GA4 Lab
+exclude:
+  - work
+  - README.md
+  - .gitignore
