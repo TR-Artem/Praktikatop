@@ -47,8 +47,9 @@
 
 | Действие | Ожидаемое событие | Фактическое событие | Параметры |
 |---|---|---|---|
+| Открыть страницу About и прокрутить почти до конца | `scroll` (Enhanced Measurement → прокрутки) | **`scroll`** — 17.12.2026, ~23:49 MSK; перехвачен запрос `collect` с `scroll` (одно событие для просмотра) | `percent_scrolled = 90`; `dl = https://tr-artem.github.io/Praktikatop/about.html`; `dt = About — GA4 Lab` |
 | Прокрутка страницы Contacts после отправки формы | `scroll` (Enhanced Measurement → прокрутки) | **`scroll`** — 17.12.2026, ~23:36 MSK. В GA4 Realtime: `scroll` → 1 | `percent_scrolled = 90`; `dl = https://tr-artem.github.io/Praktikatop/contacts.html` |
-| Открытие страниц Home и Contacts | `page_view` | **`page_view`** — 2 просмотра (Home и Contacts). В GA4 Realtime: `page_view` → 2 | Для Contacts: `dl = https://tr-artem.github.io/Praktikatop/contacts.html`, `dt = Contacts — GA4 Lab`. Для Home: `dl = https://tr-artem.github.io/Praktikatop/`, `dt = Home — GA4 Lab` |
+| Открытие страниц Home, Contacts и About | `page_view` | **`page_view`** — в GA4 Realtime на 23:38 MSK: 2 просмотра (Home и Contacts); дополнительно 17.12.2026 ~23:49 MSK перехвачен `page_view` для About | Home: `dl = https://tr-artem.github.io/Praktikatop/`, `dt = Home — GA4 Lab`. Contacts: `dl = https://tr-artem.github.io/Praktikatop/contacts.html`, `dt = Contacts — GA4 Lab`. About: `dl = https://tr-artem.github.io/Praktikatop/about.html`, `dt = About — GA4 Lab` |
 
 ### Сводка GA4 Realtime API (17.12.2026, 23:38 MSK)
 
@@ -98,7 +99,7 @@
 
 В GA4 через Admin API включена Enhanced Measurement (прокрутки, формы, внешние ссылки, скачивание файлов), зарегистрированы специальные параметры `Button name` (`button_name`) и `Page section` (`page_section`) области Event, событие `generate_lead` отмечено ключевым.
 
-Проверки выполнены 17.12.2026 с 23:33 по 23:38 MSK на опубликованном сайте <https://tr-artem.github.io/Praktikatop/> в браузере Chromium 152 (desktop, macOS): прокрутка страниц, клик по внешней ссылке, скачивание PDF, клик по кнопке программы, отправка пустой и заполненной формы. Для отправки формы использованы только учебные значения: имя «Тест», email `student@example.com`; значения полей в события GA4 не передаются.
+Проверки выполнены 17.12.2026 с 23:33 по 23:50 MSK на опубликованном сайте <https://tr-artem.github.io/Praktikatop/> в браузере Chromium 152 (desktop, macOS): прокрутка страниц About и Contacts, клик по внешней ссылке, скачивание PDF, клик по кнопке программы, отправка пустой и заполненной формы. Для отправки формы использованы только учебные значения: имя «Тест», email `student@example.com`; значения полей в события GA4 не передаются.
 
 ### 2. Что показали пять проверок и какие параметры пришли?
 
@@ -106,7 +107,7 @@
 2. **Скачивание PDF «Скачать материал»:** пришло событие `file_download` с параметрами `file_name = /Praktikatop/assets/analytics-guide.pdf`, `file_extension = pdf`, `link_url = https://tr-artem.github.io/Praktikatop/assets/analytics-guide.pdf`, `link_text = Скачать материал`; PDF успешно скачался.
 3. **Кнопка «Посмотреть программу»:** при одном клике пришло ровно одно событие `cta_click` с параметрами `button_name = program`, `page_section = hero`; блок «Программа открыта» стал видимым.
 4. **Пустая форма:** браузер заблокировал отправку (`form.checkValidity() = false`, сообщения «Заполните это поле.» у обоих полей); `generate_lead` не отправился, новых событий `collect` не появилось.
-5. **Заполненная форма:** при первом вводе в поле пришло `form_start` (`form_id = lead-form`, `first_field_id = visitor-name`, `first_field_name = name`, `form_length = 3`); после нажатия «Отправить заявку» пришло одно `generate_lead` с `lead_source = contact_form` и появилось сообщение «Учебная форма проверена. Данные не отправлены.». Автоматическое `form_submit` не пришло (обработчик вызывает `event.preventDefault()`), дублей `generate_lead` нет, значения имени и email в запросах отсутствуют. Дополнительно зафиксировано `scroll` с `percent_scrolled = 90` и два `page_view` (Home и Contacts).
+5. **Заполненная форма:** при первом вводе в поле пришло `form_start` (`form_id = lead-form`, `first_field_id = visitor-name`, `first_field_name = name`, `form_length = 3`); после нажатия «Отправить заявку» пришло одно `generate_lead` с `lead_source = contact_form` и появилось сообщение «Учебная форма проверена. Данные не отправлены.». Автоматическое `form_submit` не пришло (обработчик вызывает `event.preventDefault()`), дублей `generate_lead` нет, значения имени и email в запросах отсутствуют. Дополнительно зафиксированы `scroll` с `percent_scrolled = 90` (на Contacts и на About) и `page_view` (Home, Contacts, About).
 
 Итог: все пять действий и дополнительная прокрутка подтверждены перехваченными запросами `collect` и ответом GA4 Realtime API (`click` — 1, `file_download` — 1, `cta_click` — 1, `form_start` — 1, `generate_lead` — 1, `scroll` — 1, `page_view` — 2, `form_submit` — 0). Снимки экрана DebugView не сняты из-за блокировки входа в интерфейс GA4; вместо них приложены снимки перехваченных запросов и сводка Realtime API.
 
