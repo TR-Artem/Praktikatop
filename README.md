@@ -22,14 +22,17 @@
 
 Сайт лежит в корне репозитория и публикуется GitHub Pages из ветки `main` (Settings → Pages → Deploy from a branch: `main`, `/ (root)`). Папка `work/` и `README.md` остаются в GitHub, но исключены из публикации списком `exclude` в `_config.yml`.
 
-## Важно: Measurement ID пока не установлен
+## Подключённый GA4
 
-Веб-потока GA4 ещё нет, поэтому в `<head>` файлов `index.html`, `about.html`, `contacts.html` стоит явный placeholder `G-XXXXXXXXXX` (по два вхождения в каждом файле). Перед проверкой его нужно заменить на реальный Measurement ID вида `G-…`:
+- Аккаунт GA4: `TR-klimov` (`accounts/295751073`)
+- Ресурс: «GA4 Lab Praktikatop» (`properties/570821142`), часовой пояс `Europe/Moscow`, валюта `RUB`
+- Веб-поток: «Praktikatop GitHub Pages» (`properties/570821142/dataStreams/16573794902`), URL `https://tr-artem.github.io/Praktikatop/`
+- Measurement ID: `G-VTNBLM8ZGM` — установлен в `<head>` файлов `index.html`, `about.html`, `contacts.html` (по два вхождения в каждом)
+- Enhanced Measurement: включена (`streamEnabled`: прокрутки, внешние клики, скачивание файлов, взаимодействия с формами, изменения страницы, поиск по сайту, видео)
+- Специальные параметры уровня события: `Button name` → `button_name`, `Page section` → `page_section`
+- Ключевое событие: `generate_lead` (способ подсчёта `ONCE_PER_EVENT`)
 
-1. Создайте веб-поток GA4 с Production URL <https://tr-artem.github.io/Praktikatop/>.
-2. Скопируйте Measurement ID потока.
-3. Замените `G-XXXXXXXXXX` на свой ID в трёх HTML-файлах (оба вхождения в каждом).
-4. Закоммитьте и отправьте изменения в `main` — GitHub Pages переопубликует сайт автоматически.
+Каждый push в `main` автоматически обновляет опубликованный сайт на GitHub Pages.
 
 ## Публикация на GitHub Pages
 
@@ -43,12 +46,12 @@ printf '{"source":{"branch":"main","path":"/"}}' | gh api -X POST repos/TR-Artem
 
 ## Что уже настроено в коде
 
-- **Google Tag** в `<head>` всех трёх страниц (пока с placeholder `G-XXXXXXXXXX`).
+- **Google Tag** в `<head>` всех трёх страниц с Measurement ID `G-VTNBLM8ZGM`.
 - **`index.html`**: перед `<section class="cards">` добавлены ссылка на GitHub (`target="_blank" rel="noopener noreferrer"`), ссылка на скачивание `assets/analytics-guide.pdf` (`download`), кнопка `#program-cta` и скрытый блок `#program-preview`.
 - **`contacts.html`**: форма заменена на `<form id="lead-form">` с полями `name` (`#visitor-name`, `required`) и `email` (`#visitor-email`, `required`), кнопкой отправки, `<p id="form-status" role="status"></p>` и учебным примечанием.
 - **`js/script.js`**: `'use strict';`, обработчик `#program-cta` отправляет `cta_click` с `{ button_name: 'program', page_section: 'hero' }` и открывает `#program-preview`; обработчик `#lead-form` вызывает `event.preventDefault()`, отправляет `generate_lead` с `{ lead_source: 'contact_form' }` и выводит статус в `#form-status`. Имя и email в GA4 не передаются.
 
-## Проверка в GA4 (после замены Measurement ID)
+## Проверка в GA4
 
 1. В GA4: Администратор → Потоки данных → ваш веб-поток → шестерёнка «Улучшенная статистика» (Enhanced Measurement). Убедитесь, что включены прокрутки, взаимодействия с формами, исходящие клики и скачивание файлов.
 2. Подключите Production URL <https://tr-artem.github.io/Praktikatop/> в Tag Assistant (<https://tagassistant.google.com/>) и откройте вкладку с параметром `gtm_debug`.

@@ -2,7 +2,7 @@
 
 **Тема:** журнал пяти действий и два события с параметрами (`cta_click`, `generate_lead`).
 
-**Статус документа:** шаблон. Фактические события, параметры, время проверки и скриншоты заполняются после создания веб-потока GA4 и замены `G-XXXXXXXXXX` на реальный Measurement ID.
+**Статус документа:** шаблон. Настройки GA4 и код готовы; фактические события, параметры, время проверки и скриншоты заполняются после выполнения проверок на опубликованном сайте.
 
 ## Данные проверки
 
@@ -10,7 +10,9 @@
 |---|---|
 | Репозиторий | <https://github.com/TR-Artem/Praktikatop> |
 | Production URL (GitHub Pages) | <https://tr-artem.github.io/Praktikatop/> |
-| Measurement ID веб-потока GA4 | `[указать G-… после создания потока]` |
+| Ресурс GA4 | GA4 Lab Praktikatop (`properties/570821142`), аккаунт TR-klimov |
+| Веб-поток GA4 | Praktikatop GitHub Pages (`dataStreams/16573794902`), URL `https://tr-artem.github.io/Praktikatop/` |
+| Measurement ID веб-потока GA4 | `G-VTNBLM8ZGM` |
 | Дата и время проверки | `[указать]` |
 | Браузер / устройство | `[указать]` |
 | Инструменты проверки | Tag Assistant, GA4 DebugView, Reports → Realtime, DevTools → Network (фильтр `collect`) |
@@ -21,13 +23,13 @@
 
 | Настройка | Состояние (вкл/выкл) | Примечание |
 |---|---|---|
-| Улучшенная статистика (Enhanced Measurement) | `[заполнить]` | |
-| Прокрутки (Scrolls) | `[заполнить]` | для проверки `scroll` на длинной странице About |
-| Взаимодействия с формами (Form interactions) | `[заполнить]` | нужны `form_start`; `form_submit` может не приходить из-за `preventDefault()` |
-| Исходящие клики / внешние ссылки (Outbound clicks) | `[заполнить]` | нужны для `click` при переходе на GitHub |
-| Скачивание файлов (File downloads) | `[заполнить]` | нужно для `file_download` при скачивании PDF |
+| Улучшенная статистика (Enhanced Measurement) | включено | `streamEnabled = true` (настроено через Admin API, проверено повторным GET) |
+| Прокрутки (Scrolls) | включено | для проверки `scroll` на длинной странице About |
+| Взаимодействия с формами (Form interactions) | включено | нужны `form_start`; `form_submit` может не приходить из-за `preventDefault()` |
+| Исходящие клики / внешние ссылки (Outbound clicks) | включено | нужны для `click` при переходе на GitHub |
+| Скачивание файлов (File downloads) | включено | нужно для `file_download` при скачивании PDF |
 
-> Если прав редактора недостаточно, укажите это в примечании и заполните журнал по ожидаемым значениям.
+> Дополнительно включены `pageChangesEnabled`, `siteSearchEnabled`, `videoEngagementEnabled`. Настройки заданы в GA4 (Администратор → Потоки данных → Praktikatop GitHub Pages → Enhanced Measurement).
 
 ## Журнал проверки: пять действий
 
@@ -61,9 +63,9 @@
 
 | Настройка | Область | Параметр события | Статус |
 |---|---|---|---|
-| Button name | Event | `button_name` | `[зарегистрирован / не зарегистрирован / нет прав]` |
-| Page section | Event | `page_section` | `[зарегистрирован / не зарегистрирован / нет прав]` |
-| `generate_lead` — ключевое событие (Key event) | — | — | `[отмечено / не отмечено / нет прав]` |
+| Button name | Event | `button_name` | зарегистрирован (`customDimensions/16573788361`, описание: «Название кнопки в событии cta_click») |
+| Page section | Event | `page_section` | зарегистрирован (`customDimensions/16573836023`, описание: «Расположение кнопки на странице в событии cta_click») |
+| `generate_lead` — ключевое событие (Key event) | — | — | отмечено (`keyEvents/16573792587`, способ подсчёта `ONCE_PER_EVENT`) |
 
 Примечание: `[указать, где видны события — DebugView, Realtime, отчёт «События»; что ещё обрабатывается]`.
 
@@ -73,7 +75,7 @@
 
 > Черновик ответа — конкретные значения в квадратных скобках заполняются после проверки.
 
-Сайт собран из шаблона `starter/site` (комплект `day-02-kit.zip`) и размещён в репозитории `TR-Artem/Praktikatop`: сайт лежит в корне, отчёт и скриншоты — в `work/day-02/pair-01`. В `<head>` файлов `index.html`, `about.html`, `contacts.html` установлен Google Tag с Measurement ID `[указать G-…]`; сайт опубликован на GitHub Pages по адресу <https://tr-artem.github.io/Praktikatop/>.
+Сайт собран из шаблона `starter/site` (комплект `day-02-kit.zip`) и размещён в репозитории `TR-Artem/Praktikatop`: сайт лежит в корне, отчёт и скриншоты — в `work/day-02/pair-01`. В `<head>` файлов `index.html`, `about.html`, `contacts.html` установлен Google Tag с Measurement ID `G-VTNBLM8ZGM` (ресурс GA4 «GA4 Lab Praktikatop», веб-поток «Praktikatop GitHub Pages»); сайт опубликован на GitHub Pages по адресу <https://tr-artem.github.io/Praktikatop/>.
 
 В `index.html` перед секцией `.cards` добавлены ссылка «Открыть GitHub» (внешний переход), ссылка «Скачать материал» на `assets/analytics-guide.pdf` и кнопка `#program-cta` со скрытым блоком `#program-preview`. В `contacts.html` форма заменена на `#lead-form` с обязательными полями `name` и `email`, блоком `#form-status` и учебным примечанием. В `js/script.js` добавлены обработчики: клик по `#program-cta` отправляет `cta_click` с параметрами `button_name: 'program'`, `page_section: 'hero'`; отправка `#lead-form` вызывает `event.preventDefault()`, отправляет `generate_lead` с `lead_source: 'contact_form'` и выводит сообщение в `#form-status`.
 
@@ -103,13 +105,11 @@
 
 **Что осталось проверить (на момент составления шаблона):**
 
-- создать веб-поток GA4 и заменить placeholder `G-XXXXXXXXXX` на реальный Measurement ID во всех трёх HTML-файлах;
-- убедиться, что публикация GitHub Pages (<https://tr-artem.github.io/Praktikatop/>) соответствует последнему коммиту;
-- включить и проверить Enhanced Measurement (прокрутки, формы, внешние ссылки, скачивание файлов);
-- выполнить пять действий на Production URL, заполнить фактическую часть журнала и сохранить скриншоты параметров `cta_click` и `generate_lead` в `screens/`;
-- зарегистрировать специальные параметры `button_name` и `page_section` (область Event) и отметить `generate_lead` как ключевое событие;
+- выполнить пять действий на опубликованном сайте (<https://tr-artem.github.io/Praktikatop/>) и заполнить фактическую часть журнала (события, параметры, время проверки);
+- сохранить скриншоты параметров `cta_click` и `generate_lead` в `screens/`;
 - проверить, что для одной отправки формы приходит ровно одно `generate_lead`, а `form_submit` не дублирует его;
-- дождаться обновления стандартных отчётов GA4 и при необходимости проверить разрезы в свободном исследовании.
+- проверить, что значения `button_name = program`, `page_section = hero` и `lead_source = contact_form` дошли в DebugView / Realtime и не содержат имени и email;
+- дождаться обновления стандартных отчётов GA4 и при необходимости проверить разрезы Button name / Page section в свободном исследовании.
 
 ### Где остановилась проверка (если событие не пришло)
 
